@@ -1,1 +1,108 @@
-<p>register works!</p>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card border">
+        <!-- Card Header -->
+        <div class="card-header bg-transparent py-3">
+          <h2 class="mb-0">Register</h2>
+          <!-- Required note -->
+          <small class="text-muted small mb-0">
+            <span class="text-danger">*</span> Required fields
+          </small>
+        </div>
+
+        <div class="card-body p-4">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off" novalidate aria-label="Registration form">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">
+                Full Name <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="name" type="text" class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="name?.invalid && name?.touched" [class.is-valid]="name?.valid && name?.touched"
+                formControlName="name" autocomplete="off" placeholder="eg: John Doe" aria-required="true"
+                [attr.aria-invalid]="name?.invalid && name?.touched" aria-describedby="nameError" />
+              <div id="nameError" class="invalid-feedback" role="alert">
+                @if (name?.errors?.['required']) { Name is required. }
+                @if (name?.errors?.['pattern']) { Only letters and spaces, min 3 characters. }
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                Email <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="email" type="email" class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="email?.invalid && email?.touched" [class.is-valid]="email?.valid && email?.touched"
+                formControlName="email" autocomplete="off" placeholder="eg: john@example.com" aria-required="true"
+                [attr.aria-invalid]="email?.invalid && email?.touched" aria-describedby="emailError" />
+              <div id="emailError" class="invalid-feedback" role="alert">
+                @if (email?.errors?.['required']) { Email is required. }
+                @if (email?.errors?.['pattern']) { Enter a valid email address. }
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                Password <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="password" type="password"
+                class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="password?.invalid && password?.touched"
+                [class.is-valid]="password?.valid && password?.touched" formControlName="password"
+                autocomplete="off" placeholder="******" aria-required="true"
+                [attr.aria-invalid]="password?.invalid && password?.touched"
+                aria-describedby="passwordError passwordHint" />
+              <div id="passwordHint" class="form-text">
+                Min 8 chars, uppercase, lowercase, number, special character.
+              </div>
+              <div id="passwordError" class="invalid-feedback" role="alert">
+                @if (password?.errors?.['required']) { Password is required. }
+                @if (password?.errors?.['pattern']) { Must include uppercase, lowercase, number and special character. }
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">
+                Confirm Password <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="confirmPassword" type="password"
+                class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="confirmPassword?.invalid && confirmPassword?.touched"
+                [class.is-valid]="confirmPassword?.valid && confirmPassword?.touched" formControlName="confirmPassword"
+                autocomplete="new-password" placeholder="Re-enter your password" aria-required="true"
+                [attr.aria-invalid]="confirmPassword?.invalid && confirmPassword?.touched"
+                aria-describedby="confirmPasswordError" />
+              <div id="confirmPasswordError" class="invalid-feedback" role="alert">
+                @if (confirmPassword?.errors?.['required']) { Please confirm your password. }
+                @if (confirmPassword?.errors?.['mismatch']) { Passwords do not match. }
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer bg-light py-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="mb-0 small">
+              Already have an account?
+              <a routerLink="/login" aria-label="Go to login page" class="text-decoration-none">Login</a>
+            </p>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-sm btn-primary" [disabled]="form.invalid" (click)="onSubmit()"
+              aria-label="Submit registration form">
+                Register
+              </button>
+              <button type="reset" class="btn btn-sm btn-warning" aria-label="Reset form">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

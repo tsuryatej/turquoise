@@ -1,1 +1,73 @@
-<p>login works!</p>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card border">
+        <div class="card-body p-4">
+
+          <h2 class="card-title mb-4 text-center">Login</h2>
+          <!-- Required note -->
+          <p class="text-muted small mb-3">
+            <span class="text-danger">*</span> Required fields
+          </p>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off" novalidate aria-label="Login form">
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                Email <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="email" type="email" class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="email?.invalid && email?.touched" [class.is-valid]="email?.valid && email?.touched"
+                formControlName="email" autocomplete="off" placeholder="eg: john@example.com" aria-required="true"
+                [attr.aria-invalid]="email?.invalid && email?.touched" aria-describedby="emailError" />
+              <div id="emailError" class="invalid-feedback" role="alert">
+                @if (email?.errors?.['required']) { Email is required. }
+                @if (email?.errors?.['email']) { Enter a valid email address. }
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+              <label for="password" class="form-label">
+                Password <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input id="password" type="password"
+                class="form-control form-control-sm rounded-0 border border-secondary"
+                [class.is-invalid]="password?.invalid && password?.touched"
+                [class.is-valid]="password?.valid && password?.touched" formControlName="password"
+                autocomplete="off" placeholder="********" aria-required="true"
+                [attr.aria-invalid]="password?.invalid && password?.touched" aria-describedby="passwordError" />
+              <div id="passwordError" class="invalid-feedback" role="alert">
+                @if (password?.errors?.['required']) { Password is required. }
+                @if (password?.errors?.['minlength']) { Minimum 6 characters. }
+              </div>
+            </div>
+
+            
+
+            <!-- Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="submit" class="btn btn-sm btn-primary" [disabled]="form.invalid"
+                aria-label="Submit login form">
+                Login
+              </button>
+              <button type="reset" class="btn btn-sm btn-warning me-md-2" aria-label="Reset form">
+                Reset
+              </button>
+            </div>
+
+          </form>
+
+          <hr />
+
+          <p class="text-center mb-0">
+            Don't have an account?
+            <a routerLink="/register" aria-label="Go to register page" class="text-decoration-none">Register here!</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
